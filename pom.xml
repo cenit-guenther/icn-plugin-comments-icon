@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example.icn</groupId>
+  <artifactId>icn-plugin-comments-icon</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>ICN Comments Icon Plug-in</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>8</maven.compiler.release>
+    <navigator.version>3.2.0.8</navigator.version>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>cenit-ecmrdall</id>
+      <url>https://maven.eim.cloud-cenit.com/repository/aws-ecmrdall/</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.ibm.icn</groupId>
+      <artifactId>navigator-core</artifactId>
+      <version>${navigator.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>p8-client</groupId>
+      <artifactId>jace</artifactId>
+      <version>5.7.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>3.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.ibm.websphere.appserver.api</groupId>
+      <artifactId>com.ibm.websphere.appserver.api.json</artifactId>
+      <version>1.0.102</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>${project.artifactId}</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Plugin-Class>com.example.icn.commentsicon.CommentsIconPlugin</Plugin-Class>
+              <Plugin-Name>Comments Icon Plug-in</Plugin-Name>
+              <Plugin-Version>${project.version}</Plugin-Version>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,2 @@
+require(["commentsIconPluginDojo/CommentsIconStateIcon"], function() {
+});
