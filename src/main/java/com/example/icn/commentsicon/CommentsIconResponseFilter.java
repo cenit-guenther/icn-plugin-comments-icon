@@ -13,6 +13,8 @@ import java.util.regex.Pattern;
 import javax.servlet.http.HttpServletRequest;
 
 import com.filenet.api.collection.RepositoryRowSet;
+import com.filenet.api.constants.JoinComparison;
+import com.filenet.api.constants.JoinOperator;
 import com.filenet.api.core.ObjectStore;
 import com.filenet.api.property.Properties;
 import com.filenet.api.query.RepositoryRow;
@@ -102,8 +104,10 @@ public class CommentsIconResponseFilter extends PluginResponseFilter {
 
         ObjectStore objectStore = callbacks.getP8ObjectStore(repositoryId.toString());
         SearchSQL sql = new SearchSQL();
-        sql.setSelectList("d.Id, d." + COUNT_PROPERTY);
+        sql.setSelectList("d.Id, s." + COUNT_PROPERTY);
         sql.setFromClauseInitialValue("Document", "d", true);
+        sql.setFromClauseAdditionalJoin(JoinOperator.LEFT_OUTER, "ClbSummaryData", "s", "d.VersionSeries",
+                JoinComparison.EQUAL, "s.ClbSummaryVersionSeries", true);
         sql.setWhereClause("d.Id IN (" + join(rowsById.keySet()) + ")");
         RepositoryRowSet rowSet = new SearchScope(objectStore).fetchRows(sql, Integer.valueOf(rowsById.size()), null,
                 Boolean.TRUE);
